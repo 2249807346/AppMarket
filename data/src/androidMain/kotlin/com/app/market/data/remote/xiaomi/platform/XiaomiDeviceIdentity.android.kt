@@ -297,7 +297,7 @@ internal class AndroidXiaomiDeviceIdentityDataSource(
         }
 
         override fun close() {
-            runCatching { context.unbindService(connection) }
+            runCatching { context.unbindService(connection) }.let { }
         }
 
         companion object {
@@ -410,7 +410,7 @@ internal class AndroidXiaomiDeviceIdentityDataSource(
                 debug?.add("passportSvc:" + e.javaClass.simpleName)
                 return null
             } finally {
-                runCatching { context.unbindService(bound.connection) }
+                runCatching { context.unbindService(bound.connection) }.let { }
             }
         }
     }
@@ -480,12 +480,12 @@ private fun bindServiceBlocking(
         }
     }.getOrDefault(false)
     if (!bound) {
-        runCatching { context.unbindService(connection) }
+        runCatching { context.unbindService(connection) }.let { }
         return null
     }
     val service = boundBinder.takeIf { latch.await(timeout, unit) }
     if (service != null) return BoundService(service, connection)
-    runCatching { context.unbindService(connection) }
+    runCatching { context.unbindService(connection) }.let { }
     return null
 }
 

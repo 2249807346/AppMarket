@@ -43,7 +43,7 @@ class InstallForegroundService : Service(), KoinComponent {
                 } catch (error: CancellationException) {
                     throw error
                 } catch (error: Throwable) {
-                    runCatching { processor.onUnhandledFailure(taskId, error) }
+                    runCatching { processor.onUnhandledFailure(taskId, error) }.let { }
                 }
             } finally {
                 val stopId = synchronized(jobLock) {

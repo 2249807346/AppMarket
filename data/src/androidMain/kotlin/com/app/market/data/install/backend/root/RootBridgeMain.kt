@@ -51,7 +51,7 @@ internal object RootBridgeMain {
                 while (System.`in`.read(buffer) >= 0) {
                     // The pipe stays open while the parent app process is alive.
                 }
-            }
+            }.let { }
             Process.killProcess(Process.myPid())
         }, "RootBridgeWatchdog").apply {
             isDaemon = true

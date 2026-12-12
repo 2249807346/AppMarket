@@ -67,7 +67,7 @@ internal class RootBinderBridge(
                 error,
             )
         } finally {
-            runCatching { context.unregisterReceiver(receiver) }
+            runCatching { context.unregisterReceiver(receiver) }.let { }
         }
     }
 
@@ -118,9 +118,9 @@ internal class RootBinderHandle(
             } finally {
                 data.recycle()
             }
-        }
-        runCatching { process.outputStream.close() }
-        runCatching { process.destroy() }
+        }.let { }
+        runCatching { process.outputStream.close() }.let { }
+        runCatching { process.destroy() }.let { }
     }
 }
 

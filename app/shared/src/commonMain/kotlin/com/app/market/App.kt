@@ -100,7 +100,7 @@ fun App(
             )
         }
     }
-    LaunchedEffect(Unit) { runCatching { profileStore.syncFromServerIfDue() } }
+    LaunchedEffect(Unit) { runCatching { profileStore.syncFromServerIfDue() }.let { } }
     val controller = remember { ThemeController(ColorSchemeMode.System) }
     ApplyPredictiveBackPreference(enablePredictiveBack)
     MiuixTheme(controller = controller) {

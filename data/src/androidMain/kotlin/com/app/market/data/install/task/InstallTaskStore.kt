@@ -90,7 +90,7 @@ internal class InstallTaskStore(
             } ?: return@launch
             val array = JSONArray()
             snapshot.forEach { array.put(it.toJson()) }
-            runCatching { preferences.put(RecordsKey, array.toString()) }
+            runCatching { preferences.put(RecordsKey, array.toString()) }.let { }
         }
     }
 

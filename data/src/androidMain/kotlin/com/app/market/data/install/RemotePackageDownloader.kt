@@ -41,7 +41,7 @@ internal class RemotePackageDownloader(
             send(InstallEvent.Downloaded(saved.id))
         } finally {
             withContext(NonCancellable) {
-                if (!published) runCatching { pending?.rollback() }
+                if (!published) runCatching { pending?.rollback() }.let { }
             }
         }
     }.catch { error ->

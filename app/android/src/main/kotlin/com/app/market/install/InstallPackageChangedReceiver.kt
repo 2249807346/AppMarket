@@ -42,8 +42,8 @@ class InstallPackageChangedReceiver : BroadcastReceiver(), KoinComponent {
             try {
                 withTimeoutOrNull(BROADCAST_TIMEOUT_MS.milliseconds) {
                     // Refresh installed-app state before completing the market-owned install task.
-                    runCatching { packages.onPackageChanged(packageName, installed) }
-                    if (installed) runCatching { handler.onPackageChanged(packageName) }
+                    runCatching { packages.onPackageChanged(packageName, installed) }.let { }
+                    if (installed) runCatching { handler.onPackageChanged(packageName) }.let { }
                 }
             } finally {
                 pendingResult.finish()
