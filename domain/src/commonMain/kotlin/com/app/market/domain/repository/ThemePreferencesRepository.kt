@@ -9,6 +9,7 @@ interface ThemePreferencesRepository {
     val enableFloatingBottomBar: StateFlow<Boolean>
     val enableFloatingBottomBarBlur: StateFlow<Boolean>
     val enableNavigationBadge: StateFlow<Boolean>
+    val enableHorizontalSwipe: StateFlow<Boolean>
     val navRailExpanded: StateFlow<Boolean>
     val enablePredictiveBack: StateFlow<Boolean>
     val pageScale: StateFlow<Float>
@@ -17,6 +18,7 @@ interface ThemePreferencesRepository {
     suspend fun setEnableFloatingBottomBar(value: Boolean)
     suspend fun setEnableFloatingBottomBarBlur(value: Boolean)
     suspend fun setEnableNavigationBadge(value: Boolean)
+    suspend fun setEnableHorizontalSwipe(value: Boolean)
     suspend fun setNavRailExpanded(value: Boolean)
     suspend fun setEnablePredictiveBack(value: Boolean)
     suspend fun setPageScale(value: Float)

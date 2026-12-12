@@ -29,6 +29,8 @@ internal class ThemePreferencesRepositoryImpl(
     override val enableFloatingBottomBarBlur: StateFlow<Boolean> = _enableFloatingBottomBarBlur.asStateFlow()
     private val _enableNavigationBadge = MutableStateFlow(ThemePreferenceKeys.EnableNavigationBadge.default)
     override val enableNavigationBadge: StateFlow<Boolean> = _enableNavigationBadge.asStateFlow()
+    private val _enableHorizontalSwipe = MutableStateFlow(ThemePreferenceKeys.EnableHorizontalSwipe.default)
+    override val enableHorizontalSwipe: StateFlow<Boolean> = _enableHorizontalSwipe.asStateFlow()
     private val _navRailExpanded = MutableStateFlow(ThemePreferenceKeys.NavRailExpanded.default)
     override val navRailExpanded: StateFlow<Boolean> = _navRailExpanded.asStateFlow()
     private val _enablePredictiveBack = MutableStateFlow(false)
@@ -47,6 +49,9 @@ internal class ThemePreferencesRepositoryImpl(
             },
             observe("enableNavigationBadge", preferences.observe(ThemePreferenceKeys.EnableNavigationBadge)) {
                 _enableNavigationBadge.value = it
+            },
+            observe("enableHorizontalSwipe", preferences.observe(ThemePreferenceKeys.EnableHorizontalSwipe)) {
+                _enableHorizontalSwipe.value = it
             },
             observe("navRailExpanded", preferences.observe(ThemePreferenceKeys.NavRailExpanded)) {
                 _navRailExpanded.value = it
@@ -94,6 +99,7 @@ internal class ThemePreferencesRepositoryImpl(
         preferences.put(ThemePreferenceKeys.EnableFloatingBottomBarBlur, value)
 
     override suspend fun setEnableNavigationBadge(value: Boolean) = preferences.put(ThemePreferenceKeys.EnableNavigationBadge, value)
+    override suspend fun setEnableHorizontalSwipe(value: Boolean) = preferences.put(ThemePreferenceKeys.EnableHorizontalSwipe, value)
     override suspend fun setNavRailExpanded(value: Boolean) = preferences.put(ThemePreferenceKeys.NavRailExpanded, value)
     override suspend fun setEnablePredictiveBack(value: Boolean) {
         platformPreferences.setPredictiveBackEnabled(value)

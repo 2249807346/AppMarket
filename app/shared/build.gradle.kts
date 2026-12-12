@@ -19,7 +19,7 @@ kotlin {
             }
         }
         minSdk = ProjectConfig.Android.MIN_SDK
-        namespace = "${ProjectConfig.PACKAGE_NAME}.app.shared"
+        namespace = "${ProjectConfig.PKGNAMESPACE}.app.shared"
     }
 
     jvm("desktop")
@@ -72,7 +72,7 @@ kotlin {
 
 compose.resources {
     publicResClass = true
-    packageOfResClass = "${ProjectConfig.PACKAGE_NAME}.resources"
+    packageOfResClass = "${ProjectConfig.PKGNAMESPACE}.resources"
 }
 
 composeCompiler {
@@ -81,7 +81,7 @@ composeCompiler {
     )
 }
 
-val generateVersionInfo = tasks.register<GenerateVersionInfoTask>("generateVersionInfo") {
+val generateVersionInfo = tasks.register<GenerateTask>("generateVersionInfo") {
     description = "generateVersionInfo"
     versionName.set(ProjectConfig.VERSION_NAME)
     versionCode.set(resolveVersionCode())

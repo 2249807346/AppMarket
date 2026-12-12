@@ -31,6 +31,8 @@ import com.app.market.resources.theme_enable_glass
 import com.app.market.resources.theme_enable_glass_summary
 import com.app.market.resources.theme_floating_bottom_bar
 import com.app.market.resources.theme_floating_bottom_bar_summary
+import com.app.market.resources.theme_horizontal_swipe
+import com.app.market.resources.theme_horizontal_swipe_summary
 import com.app.market.resources.theme_navigation_badge
 import com.app.market.resources.theme_navigation_badge_summary
 import com.app.market.resources.theme_page_scale
@@ -67,6 +69,7 @@ fun ThemeSettingsScreen(
         onEnableFloatingBottomBar = viewModel::setEnableFloatingBottomBar,
         onEnableFloatingBottomBarBlur = viewModel::setEnableFloatingBottomBarBlur,
         onEnableNavigationBadge = viewModel::setEnableNavigationBadge,
+        onEnableHorizontalSwipe = viewModel::setEnableHorizontalSwipe,
         onEnablePredictiveBack = viewModel::setEnablePredictiveBack,
         onPageScale = viewModel::setPageScale,
         blurSupported = isBlurSettingSupported(),
@@ -83,6 +86,7 @@ private fun ThemeSettingsContent(
     onEnableFloatingBottomBar: (Boolean) -> Unit,
     onEnableFloatingBottomBarBlur: (Boolean) -> Unit,
     onEnableNavigationBadge: (Boolean) -> Unit,
+    onEnableHorizontalSwipe: (Boolean) -> Unit,
     onEnablePredictiveBack: (Boolean) -> Unit,
     onPageScale: (Float) -> Unit,
     blurSupported: Boolean,
@@ -167,7 +171,7 @@ private fun ThemeSettingsContent(
             item(key = "navigation-badge") {
                 CardSegmentContainer(
                     isFirst = false,
-                    isLast = true,
+                    isLast = false,
                     horizontalPadding = 0.dp,
                 ) {
                     SwitchPreference(
@@ -175,6 +179,20 @@ private fun ThemeSettingsContent(
                         summary = stringResource(Res.string.theme_navigation_badge_summary),
                         checked = state.enableNavigationBadge,
                         onCheckedChange = onEnableNavigationBadge,
+                    )
+                }
+            }
+            item(key = "horizontal-swipe") {
+                CardSegmentContainer(
+                    isFirst = false,
+                    isLast = true,
+                    horizontalPadding = 0.dp,
+                ) {
+                    SwitchPreference(
+                        title = stringResource(Res.string.theme_horizontal_swipe),
+                        summary = stringResource(Res.string.theme_horizontal_swipe_summary),
+                        checked = state.enableHorizontalSwipe,
+                        onCheckedChange = onEnableHorizontalSwipe,
                     )
                 }
             }

@@ -16,6 +16,7 @@ data class ThemeSettingsUiState(
     val enableFloatingBottomBar: Boolean = false,
     val enableFloatingBottomBarBlur: Boolean = false,
     val enableNavigationBadge: Boolean = true,
+    val enableHorizontalSwipe: Boolean = false,
     val enablePredictiveBack: Boolean = false,
     val pageScale: Float = 1f,
 )
@@ -27,7 +28,7 @@ class ThemeSettingsViewModel(
         blur to floating
     }
 
-    val uiState: StateFlow<ThemeSettingsUiState> = combine(
+    private val currentState = combine(
         appearance,
         preferences.enableFloatingBottomBarBlur,
         preferences.enableNavigationBadge,
@@ -42,12 +43,19 @@ class ThemeSettingsViewModel(
             enablePredictiveBack = predictiveBack,
             pageScale = scale,
         )
-    }.stateIn(viewModelScope, SharingStarted.Eagerly, ThemeSettingsUiState())
+    }
+
+    val uiState: StateFlow<ThemeSettingsUiState> = combine(
+        currentState,
+        preferences.enableHorizontalSwipe,
+    ) { state, horizontalSwipe -> state.copy(enableHorizontalSwipe = horizontalSwipe) }
+        .stateIn(viewModelScope, SharingStarted.Eagerly, ThemeSettingsUiState())
 
     fun setEnableBlur(value: Boolean) = persist { preferences.setEnableBlur(value) }
     fun setEnableFloatingBottomBar(value: Boolean) = persist { preferences.setEnableFloatingBottomBar(value) }
     fun setEnableFloatingBottomBarBlur(value: Boolean) = persist { preferences.setEnableFloatingBottomBarBlur(value) }
     fun setEnableNavigationBadge(value: Boolean) = persist { preferences.setEnableNavigationBadge(value) }
+    fun setEnableHorizontalSwipe(value: Boolean) = persist { preferences.setEnableHorizontalSwipe(value) }
     fun setEnablePredictiveBack(value: Boolean) = persist { preferences.setEnablePredictiveBack(value) }
     fun setPageScale(value: Float) = persist { preferences.setPageScale(value) }
 

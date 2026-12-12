@@ -45,6 +45,7 @@ import com.app.market.ui.navigation.AppNavigation
 import com.app.market.ui.theme.LocalEnableBlur
 import com.app.market.ui.theme.LocalEnableFloatingBottomBar
 import com.app.market.ui.theme.LocalEnableFloatingBottomBarBlur
+import com.app.market.ui.theme.LocalEnableHorizontalSwipe
 import com.app.market.ui.theme.LocalEnableNavigationBadge
 import com.app.market.ui.util.LocalStripAppNameSubtitle
 import org.jetbrains.compose.resources.getString
@@ -77,6 +78,7 @@ fun App(
     val enableFloatingBottomBar by themePrefs.enableFloatingBottomBar.collectAsStateWithLifecycle()
     val enableFloatingBottomBarBlur by themePrefs.enableFloatingBottomBarBlur.collectAsStateWithLifecycle()
     val enableNavigationBadge by themePrefs.enableNavigationBadge.collectAsStateWithLifecycle()
+    val enableHorizontalSwipe by themePrefs.enableHorizontalSwipe.collectAsStateWithLifecycle()
     val enablePredictiveBack by themePrefs.enablePredictiveBack.collectAsStateWithLifecycle()
     val pageScale by themePrefs.pageScale.collectAsStateWithLifecycle()
     val stripAppNameSubtitle by updatePrefs.stripAppNameSubtitle.collectAsStateWithLifecycle()
@@ -114,6 +116,7 @@ fun App(
             LocalEnableFloatingBottomBar provides enableFloatingBottomBar,
             LocalEnableFloatingBottomBarBlur provides enableFloatingBottomBarBlur,
             LocalEnableNavigationBadge provides enableNavigationBadge,
+            LocalEnableHorizontalSwipe provides enableHorizontalSwipe,
         ) {
             AppNavigation(
                 externalDetailPackageName = externalDetailPackageName,

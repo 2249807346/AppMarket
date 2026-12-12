@@ -64,6 +64,7 @@ import com.app.market.ui.screen.TodayTab
 import com.app.market.ui.screen.UpdatesTab
 import com.app.market.ui.theme.LocalEnableFloatingBottomBar
 import com.app.market.ui.theme.LocalEnableFloatingBottomBarBlur
+import com.app.market.ui.theme.LocalEnableHorizontalSwipe
 import com.app.market.ui.theme.LocalEnableNavigationBadge
 import com.app.market.ui.util.rememberIsWideScreen
 import com.app.market.viewmodel.InstallerSettingsViewModel
@@ -115,6 +116,7 @@ fun MainPage(
     val preferencesInitialized by themePreferences.initialized.collectAsStateWithLifecycle()
     val enableFloatingBottomBar = LocalEnableFloatingBottomBar.current
     val enableFloatingBottomBarBlur = LocalEnableFloatingBottomBarBlur.current
+    val enableHorizontalSwipe = LocalEnableHorizontalSwipe.current
     val updatesState by updatesViewModel.uiState.collectAsStateWithLifecycle()
     val appManagementSupported = uiPlatform.packageInstallationSupported
     val tabs = remember(appManagementSupported) {
@@ -193,6 +195,7 @@ fun MainPage(
             modifier = pagerModifier,
             state = mainPagerState.pagerState,
             overscrollEffect = null,
+            userScrollEnabled = enableHorizontalSwipe,
             verticalAlignment = Alignment.Top,
         ) { page ->
             when (tabs[page]) {

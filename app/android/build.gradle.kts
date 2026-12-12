@@ -26,7 +26,7 @@ dependencies {
 }
 
 android {
-    namespace = ProjectConfig.PACKAGE_NAME
+    namespace = ProjectConfig.PKGNAMESPACE
     buildToolsVersion = "37.0.0"
     compileSdk {
         version = release(ProjectConfig.Android.COMPILE_SDK) {

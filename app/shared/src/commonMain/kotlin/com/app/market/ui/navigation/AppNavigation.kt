@@ -10,6 +10,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.unit.LayoutDirection
+import androidx.compose.ui.unit.dp
 import com.app.market.domain.model.market.AppSource
 import com.app.market.domain.model.update.IgnoredUpdate
 import com.app.market.ui.screen.AboutScreen
@@ -38,11 +39,12 @@ import com.app.market.viewmodel.TodayViewModel
 import com.app.market.viewmodel.UpdateHistoryViewModel
 import com.app.market.viewmodel.UpdatesViewModel
 import org.koin.compose.viewmodel.koinViewModel
+import top.yukonga.miuix.kmp.nav.core.NavCornerClipMode
 import top.yukonga.miuix.kmp.nav.core.NavDisplay
 import top.yukonga.miuix.kmp.nav.core.NavDisplayEffects
 import top.yukonga.miuix.kmp.nav.core.rememberNavBackStack
-import top.yukonga.miuix.kmp.nav.core.rememberNavSystemCornerRadius
 import top.yukonga.miuix.kmp.nav.transition.NavSwipeDirection
+import top.yukonga.miuix.kmp.theme.MiuixTheme
 
 @Composable
 fun AppNavigation(
@@ -67,6 +69,7 @@ fun AppNavigation(
     } else {
         NavSwipeDirection.LeftToRight
     }
+    val navTransition = remember(swipeBackDirection) { appNavTransition(swipeBackDirection) }
 
     LaunchedEffect(externalDetailPackageName, externalDetailQuery) {
         val packageName =
@@ -104,10 +107,13 @@ fun AppNavigation(
         NavDisplay(
             backStack = backStack,
             onBack = { navigator.pop() },
+            transition = navTransition,
             effects = NavDisplayEffects(
                 enableCornerClip = true,
-                cornerClipRadius = rememberNavSystemCornerRadius(),
+                cornerClipRadius = 32.dp,
+                cornerClipMode = NavCornerClipMode.All,
                 dimAmount = 0.5f,
+                backdropColor = MiuixTheme.colorScheme.surface,
             ),
         ) {
             entry<Route.Main> {

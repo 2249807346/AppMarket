@@ -1,3 +1,5 @@
+@file:Suppress("unused")
+
 import org.gradle.api.Project
 
 const val GitVersionCodeFallback = 0

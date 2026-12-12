@@ -9,7 +9,7 @@ kotlin {
     android {
         compileSdk { version = release(ProjectConfig.Android.COMPILE_SDK) }
         minSdk = ProjectConfig.Android.MIN_SDK
-        namespace = "${ProjectConfig.PACKAGE_NAME}.data"
+        namespace = "${ProjectConfig.PKGNAMESPACE}.data"
     }
 
     jvm("desktop")
