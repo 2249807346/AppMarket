@@ -15,12 +15,7 @@ kotlin-js-store/
 *.iml
 .idea_modules/
 .idea/*
-!.idea/.gitignore
-!.idea/AndroidProjectSystem.xml
-!.idea/deviceManager.xml
-!.idea/inspectionProfiles/
-!.idea/kotlinc.xml
-!.idea/runConfigurations.xml
+/.idea
 release/
 debug/
 *.apk

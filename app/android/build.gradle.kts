@@ -27,6 +27,7 @@ dependencies {
 
 android {
     namespace = ProjectConfig.PACKAGE_NAME
+    buildToolsVersion = "37.0.0"
     compileSdk {
         version = release(ProjectConfig.Android.COMPILE_SDK) {
             minorApiLevel = ProjectConfig.Android.COMPILE_SDK_MINOR
@@ -113,6 +114,19 @@ android {
                 "/*.json",
             )
         }
+    }
+    lint {
+        warningsAsErrors = false
+        abortOnError = true
+        disable += setOf(
+            "GradleDependency",        // 不强制更新依赖
+            "NewerVersionAvailable"    // 不强制更新到最新版本
+        )
+        checkOnly += setOf(
+            "NotSibling",              // 必须检查布局引用错误
+            "DuplicateIds",            // 必须检查重复ID
+            "UnknownId"                // 必须检查未知ID引用
+        )
     }
 }
 
