@@ -19,7 +19,9 @@ kotlin {
             implementation(projects.data)
             implementation(libs.koin.core)
             implementation(libs.ktor.client.core)
-            implementation(compose.desktop.currentOs)
+            implementation(libs.compose.ui)
+            implementation(libs.compose.foundation)
+            implementation(libs.compose.material)
             implementation(libs.jetbrains.components.resources)
             implementation(libs.kotlinx.coroutines.swing)
         }

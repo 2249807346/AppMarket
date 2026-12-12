@@ -19,7 +19,7 @@ internal class PreferencesDataSourceImpl : PreferencesDataSource {
     @Volatile
     private var values = Properties().also { properties ->
         // 配置文件损坏时按空配置启动，避免 DI 图构建直接失败
-        if (file.exists()) runCatching { file.inputStream().use(properties::load) }
+        if (file.exists()) runCatching { file.inputStream().use(properties::load) }.let { }
     }
     private val mutex = Mutex()
     private val stateLock = Any()

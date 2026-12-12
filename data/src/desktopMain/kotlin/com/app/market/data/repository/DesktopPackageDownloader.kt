@@ -43,7 +43,7 @@ internal class DesktopPackageDownloader(
             Files.list(stagingRoot).use { entries ->
                 entries.filter { it.fileName.toString().startsWith(prefix) }.forEach(::deleteStaging)
             }
-        }
+        }.let { }
     }
 
     suspend fun download(
@@ -82,8 +82,8 @@ internal class DesktopPackageDownloader(
                 moved.add(target)
             }
         } catch (error: Throwable) {
-            moved.forEach { runCatching { Files.deleteIfExists(it) } }
-            if (multiple) runCatching { Files.deleteIfExists(directory) }
+            moved.forEach { runCatching { Files.deleteIfExists(it) }.let { } }
+            if (multiple) runCatching { Files.deleteIfExists(directory) }.let { }
             throw error
         }
         deleteStaging(stagingDirectory)
@@ -282,7 +282,7 @@ private fun pruneStaleStaging(stagingRoot: Path, keep: Path) {
                 }
             }
         }
-    }
+    }.let { }
 }
 
 private fun lastTouched(directory: Path): Long = runCatching {
@@ -297,7 +297,7 @@ private fun lastTouched(directory: Path): Long = runCatching {
 
 @OptIn(ExperimentalPathApi::class)
 private fun deleteStaging(directory: Path) {
-    runCatching { directory.deleteRecursively() }
+    runCatching { directory.deleteRecursively() }.let { }
 }
 
 private fun createUniqueDirectory(parent: Path, requestedName: String): Path {

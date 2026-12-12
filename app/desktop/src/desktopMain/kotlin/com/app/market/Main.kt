@@ -46,7 +46,7 @@ fun main() {
             state = state,
             onCloseRequest = {
                 // 尽力让在途 IO 收尾；桌面端任务状态不持久化，不等它落完
-                runCatching { koinApplication.koin.get<CoroutineScope>().cancel() }
+                runCatching { koinApplication.koin.get<CoroutineScope>().cancel() }.let { }
                 exitApplication()
             },
             title = "AppMarket",

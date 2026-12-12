@@ -171,5 +171,5 @@ private fun openDirectory(directory: Path) {
         if (!Desktop.isDesktopSupported()) return
         val desktop = Desktop.getDesktop()
         if (desktop.isSupported(Desktop.Action.OPEN)) desktop.open(directory.toFile())
-    }
+    }.let { }
 }
