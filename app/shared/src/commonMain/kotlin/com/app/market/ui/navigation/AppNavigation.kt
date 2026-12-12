@@ -39,7 +39,6 @@ import com.app.market.viewmodel.TodayViewModel
 import com.app.market.viewmodel.UpdateHistoryViewModel
 import com.app.market.viewmodel.UpdatesViewModel
 import org.koin.compose.viewmodel.koinViewModel
-import top.yukonga.miuix.kmp.nav.core.NavCornerClipMode
 import top.yukonga.miuix.kmp.nav.core.NavDisplay
 import top.yukonga.miuix.kmp.nav.core.NavDisplayEffects
 import top.yukonga.miuix.kmp.nav.core.rememberNavBackStack
@@ -109,9 +108,7 @@ fun AppNavigation(
             onBack = { navigator.pop() },
             transition = navTransition,
             effects = NavDisplayEffects(
-                enableCornerClip = true,
-                cornerClipRadius = 32.dp,
-                cornerClipMode = NavCornerClipMode.All,
+                enableCornerClip = false,
                 dimAmount = 0.5f,
                 backdropColor = MiuixTheme.colorScheme.surface,
             ),

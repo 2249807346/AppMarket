@@ -1,7 +1,10 @@
 package com.app.market
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -118,15 +121,21 @@ fun App(
             LocalEnableNavigationBadge provides enableNavigationBadge,
             LocalEnableHorizontalSwipe provides enableHorizontalSwipe,
         ) {
-            AppNavigation(
-                externalDetailPackageName = externalDetailPackageName,
-                externalDetailQuery = externalDetailQuery,
-                onExternalDetailConsumed = onExternalDetailConsumed,
-                externalSearchKeyword = externalSearchKeyword,
-                onExternalSearchConsumed = onExternalSearchConsumed,
-                externalOpenDownloads = externalOpenDownloads,
-                onExternalDownloadsConsumed = onExternalDownloadsConsumed,
-            )
+            Box(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .background(MiuixTheme.colorScheme.surface),
+            ) {
+                AppNavigation(
+                    externalDetailPackageName = externalDetailPackageName,
+                    externalDetailQuery = externalDetailQuery,
+                    onExternalDetailConsumed = onExternalDetailConsumed,
+                    externalSearchKeyword = externalSearchKeyword,
+                    onExternalSearchConsumed = onExternalSearchConsumed,
+                    externalOpenDownloads = externalOpenDownloads,
+                    onExternalDownloadsConsumed = onExternalDownloadsConsumed,
+                )
+            }
             InstallFailureDialog(
                 show = failureMessage != null,
                 message = failureMessage ?: retainedFailureMessage,
