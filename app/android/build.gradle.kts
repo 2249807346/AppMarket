@@ -53,7 +53,25 @@ android {
     val keystorePwd = properties.getProperty("KEYSTORE_PASS") ?: System.getenv("KEYSTORE_PASS")
     val alias = properties.getProperty("KEY_ALIAS") ?: System.getenv("KEY_ALIAS")
     val pwd = properties.getProperty("KEY_PASSWORD") ?: System.getenv("KEY_PASSWORD")
-    if (keystorePath != null) {
+    val useSecKey = rootProject.hasProperty("SecKeyFile") &&
+        rootProject.hasProperty("SecKeyPasswd") &&
+        rootProject.hasProperty("SecAlias") &&
+        rootProject.hasProperty("SecPassword")
+
+    if (useSecKey) {
+        signingConfigs {
+            register("sec_sign_key") {
+                storeFile = file(rootProject.property("SecKeyFile") as String)
+                storePassword = rootProject.property("SecKeyPasswd") as String
+                keyAlias = rootProject.property("SecAlias") as String
+                keyPassword = rootProject.property("SecPassword") as String
+                enableV1Signing = true
+                enableV2Signing = true
+                enableV3Signing = true
+                enableV4Signing = false
+            }
+        }
+    } else if (keystorePath != null) {
         signingConfigs {
             register("github") {
                 storeFile = file(keystorePath)
@@ -73,16 +91,26 @@ android {
         }
     }
 
+    val signingConfigName = when {
+        useSecKey -> "sec_sign_key"
+        keystorePath != null -> "github"
+        else -> "debug"
+    }
+
     buildTypes {
         release {
             isMinifyEnabled = true
             isShrinkResources = true
+            optimization {
+                enable = false
+            }
             vcsInfo.include = false
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules-android.pro")
-            signingConfig = signingConfigs.getByName(if (keystorePath != null) "github" else "debug")
+            signingConfig = signingConfigs.getByName(signingConfigName)
         }
         debug {
-            if (keystorePath != null) signingConfig = signingConfigs.getByName("github")
+            isDebuggable = true
+            if (signingConfigName != "debug") signingConfig = signingConfigs.getByName(signingConfigName)
         }
     }
 
